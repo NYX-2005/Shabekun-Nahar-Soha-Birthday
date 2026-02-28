@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 19th Birthday, Soha! 🌹</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ═══════════════════════════════════════════════════════════
+           GLOBAL RESET & BASE STYLES
+           ═══════════════════════════════════════════════════════════ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0a0e27 0%, #000000 100%);
+            min-height: 100vh;
+            position: relative;
+            color: #ffffff;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           INITIAL OVERLAY - "UNLOCK A MEMORY"
+           ═══════════════════════════════════════════════════════════ */
+        #initialOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1f3a 0%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        #initialOverlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .overlay-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ffd4e5;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 30px rgba(255, 212, 229, 0.6);
+            animation: fadeInDown 1.5s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .unlock-button {
+            padding: 1.5rem 3rem;
+            font-size: 1.3rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c471ed 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+            animation: floatButton 3s ease-in-out infinite;
+        }
+
+        @keyframes floatButton {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .unlock-button:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.6);
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           AMBIENT ANIMATIONS - BALLOONS & ROSE PETALS
+           ═══════════════════════════════════════════════════════════ */
+        #balloonsContainer,
+        #rosePetalsContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Balloon styles */
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0.6;
+            animation: floatUp 15s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* Rose petal styles */
+        .rose-petal {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, #ff1744 0%, #c2185b 100%);
+            border-radius: 50% 0;
+            opacity: 0.7;
+            animation: fallDown 10s linear infinite;
+            filter: blur(0.5px);
+        }
+
+        @keyframes fallDown {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           MAIN CONTENT CONTAINER
+           ═══════════════════════════════════════════════════════════ */
+        #mainContent {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           ENVELOPE COMPONENT
+           ═══════════════════════════════════════════════════════════ */
+        .envelope-wrapper {
+            perspective: 1000px;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .envelope-wrapper.opened {
+            transform: scale(0.9);
+        }
+
+        .envelope {
+            width: 320px;
+            height: 220px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.8s ease;
+        }
+
+        .envelope-back {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5e6d3 0%, #d4a373 100%);
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .envelope-flap {
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid #c49060;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top center;
+            transition: transform 1s ease;
+            z-index: 2;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-button {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .envelope-button:hover {
+            transform: translateX(-50%) scale(1.05);
+            box-shadow: 0 0 40px rgba(102, 126, 234, 0.8);
+        }
+
+        .envelope-button.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           BIRTHDAY NOTE CARD
+           ═══════════════════════════════════════════════════════════ */
+        .birthday-note {
+            position: absolute;
+            width: 90%;
+            max-width: 500px;
+            background: linear-gradient(135deg, #ffffff 0%, #ffeef8 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            transform: translateY(150%);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 5;
+            color: #2c1810;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .birthday-note.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .note-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ff6b9d;
+            text-align: center;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+        }
+
+        .note-subtitle {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: #c471ed;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .note-body {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #4a4a4a;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .note-body strong {
+            color: #ff6b9d;
+            font-weight: 600;
+        }
+
+        .note-highlight {
+            background: linear-gradient(135deg, #ffe0f0 0%, #ffd4e5 100%);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 4px solid #ff6b9d;
+        }
+
+        .gift-button-wrapper {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .gift-button {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gift-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.6);
+        }
+
+        .gift-button.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           SKETCH IMAGE REVEAL
+           ═══════════════════════════════════════════════════════════ */
+        .sketch-container {
+            position: fixed;
+            bottom: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+            transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 15;
+        }
+
+        .sketch-container.visible {
+            bottom: 5%;
+        }
+
+        .sketch-image {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 5px solid #ffd4e5;
+        }
+
+        .sketch-label {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #ff6b9d;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           FINAL THANK YOU MESSAGE
+           ═══════════════════════════════════════════════════════════ */
+        .thank-you-message {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #ff1744 0%, #ff4081 50%, #e91e63 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            z-index: 20;
+            max-width: 90%;
+            text-shadow: 0 2px 20px rgba(255, 23, 68, 0.6);
+            filter: drop-shadow(0 2px 10px rgba(255, 64, 129, 0.8));
+        }
+
+        .thank-you-message.visible {
+            opacity: 1;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           RESPONSIVE DESIGN
+           ═══════════════════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .overlay-title {
+                font-size: 2rem;
+            }
+
+            .unlock-button {
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+            }
+
+            .envelope {
+                width: 280px;
+                height: 190px;
+            }
+
+            .envelope-flap {
+                border-left: 140px solid transparent;
+                border-right: 140px solid transparent;
+                border-top: 95px solid #c49060;
+            }
+
+            .note-header {
+                font-size: 2rem;
+            }
+
+            .note-subtitle {
+                font-size: 1.5rem;
+            }
+
+            .note-body {
+                font-size: 0.95rem;
+            }
+
+            .sketch-label {
+                font-size: 1.5rem;
+            }
+
+            .thank-you-message {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           SCROLLBAR STYLING
+           ═══════════════════════════════════════════════════════════ */
+        .birthday-note::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .birthday-note::-webkit-scrollbar-track {
+            background: rgba(255, 212, 229, 0.2);
+            border-radius: 10px;
+        }
+
+        .birthday-note::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c471ed 100%);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         INITIAL OVERLAY - UNLOCK BUTTON
+         ═══════════════════════════════════════════════════════════ -->
+    <div id="initialOverlay">
+        <h1 class="overlay-title">A Special Memory Awaits...</h1>
+        <button class="unlock-button" id="unlockBtn">✨ Unlock a Memory ✨</button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         BACKGROUND AUDIO - "PURNOTA" BY WARFAZE (INSTRUMENTAL)
+         ═══════════════════════════════════════════════════════════ -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="Purnota - KARAOKE (original instrumental) WARFAZE (1) (1).mp3.crdownload" type="audio/mpeg">
+        <!-- Soft, cozy, low volume instrumental for romantic ambiance -->
+    </audio>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         AMBIENT ANIMATIONS CONTAINERS
+         ═══════════════════════════════════════════════════════════ -->
+    <div id="balloonsContainer"></div>
+    <div id="rosePetalsContainer"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         MAIN CONTENT
+         ═══════════════════════════════════════════════════════════ -->
+    <div id="mainContent">
+        <!-- ENVELOPE -->
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope" id="envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-flap"></div>
+            </div>
+            <button class="envelope-button" id="openEnvelopeBtn">💌 Open Your Card</button>
+        </div>
+
+        <!-- BIRTHDAY NOTE -->
+        <div class="birthday-note" id="birthdayNote">
+            <h2 class="note-header">Happy 19th Birthday! 🎂</h2>
+            <p class="note-subtitle">Shabekun Nahar Soha</p>
+            
+            <div class="note-body">
+                <p>Dear Soha,</p>
+                
+                <p>On this beautiful day, as you turn <strong>19</strong>, I want to take a moment to celebrate the incredible person you are. You're not just turning another year older you're becoming even more amazing, if that's even possible!</p>
+                
+                <div class="note-highlight">
+                    <p><strong>🌸 About You:</strong></p>
+                    <p>An age where brilliance begins to wear its own crown.
+Meeting you felt like fate’s quiet orchestration.
+Speaking with you became a deliberate choice.
+Calling you a friend, that was a blessing earned, not stumbled upon.
+And knowing you? That was reassurance that time invested in the right soul never returns empty.
+You are not merely beautiful, though the world would gladly pause to confirm that.
+You are luminous in intellect, anchored in humility, and astonishingly grounded for someone who carries such effortless grace.
+ <strong>Willes Little Flower gained a meritorious scholar.
+But those around you gained something rarer,
+a loyal heart, unpretentious simplicity, and a presence that refines the room without trying.
+It’s almost unfair how someone can be this gentle and still this powerful.
+</strong>, It’s almost unfair how someone can be this gentle and still this powerful.
+Kindness wrapped in quiet fire.
+Soft-spoken, yet commanding attention without asking for it.
+</p>
+                </div>
+                
+                <p>Your <strong>meritorious achievements</strong> speak volumes about your dedication and brilliance. But what truly sets you apart isn't just your academic excellence it's your heart. You're a <strong>loyal and honest friend</strong>, someone who stands by those she cares about with unwavering devotion.</p>
+                
+                <p>Your <strong>alluring simplicity</strong> is magnetic. In a world that often values complexity, you shine through your authenticity. You're <strong>grounded, humble</strong>, and yet possess an intellect and personality that commands respect and admiration.</p>
+                
+                <p>You're <strong>genuinely kind hearted</strong> a rare quality that makes everyone around you feel valued and special. Your warmth, your smile, your presence they all make the world a better place.</p>
+                
+                <p>As you step into this new chapter of your life, may you continue to bloom beautifully, achieve all your dreams, and never lose that incredible spark that makes you uniquely <em>you</em>.</p>
+                
+                <p style="text-align: center; margin-top: 1.5rem; font-family: 'Great Vibes', cursive; font-size: 1.5rem; color: #ff6b9d;">
+                    Here's to you, Soha, the most exquisite soul! 🌹✨
+                </p>
+            </div>
+
+            <div class="gift-button-wrapper">
+                <button class="gift-button" id="giftBtn">
+                    🎁 Click Me for a Surprise 😻
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SKETCH IMAGE CONTAINER
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="sketch-container" id="sketchContainer">
+        <p class="sketch-label">A Special Gift for You 💝</p>
+        <img src="https://i.ibb.co/cK2QGgRn/sketch.jpg" 
+             alt="Soha's Sketch" 
+             class="sketch-image"
+             onerror="this.src='https://i.ibb.co/cK2QGgRn/image.jpg'">
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         FINAL THANK YOU MESSAGE
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="thank-you-message" id="thankYouMessage">
+        Thank you for reading this card, Soha.<br>
+        You are truly the most exquisite person I've ever met. 💖 
+        🍫🍰("My LIP BALM")
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         JAVASCRIPT - INTERACTION LOGIC
+         ═══════════════════════════════════════════════════════════ -->
+    <script>
+        // ═══════════════════════════════════════════════════════════
+        // DOM ELEMENT REFERENCES
+        // ═══════════════════════════════════════════════════════════
+        const initialOverlay = document.getElementById('initialOverlay');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        const envelope = document.getElementById('envelope');
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+        const birthdayNote = document.getElementById('birthdayNote');
+        const giftBtn = document.getElementById('giftBtn');
+        const sketchContainer = document.getElementById('sketchContainer');
+        const thankYouMessage = document.getElementById('thankYouMessage');
+        const balloonsContainer = document.getElementById('balloonsContainer');
+        const rosePetalsContainer = document.getElementById('rosePetalsContainer');
+
+        // ═══════════════════════════════════════════════════════════
+        // INITIAL OVERLAY - UNLOCK BUTTON FUNCTIONALITY
+        // ═══════════════════════════════════════════════════════════
+        unlockBtn.addEventListener('click', () => {
+            // Fade out overlay
+            initialOverlay.classList.add('hidden');
+            
+            // Set volume to soft, cozy, enhancing level (30% volume)
+            bgMusic.volume = 0.3;
+            
+            // Start background music with smooth fade-in
+            bgMusic.play().then(() => {
+                // Gradually increase volume for smoother experience
+                let vol = 0;
+                const fadeIn = setInterval(() => {
+                    if (vol < 0.3) {
+                        vol += 0.01;
+                        bgMusic.volume = vol;
+                    } else {
+                        clearInterval(fadeIn);
+                    }
+                }, 50);
+            }).catch(err => {
+                console.log('Audio autoplay prevented:', err);
+                // If autoplay fails, try on next user interaction
+                document.addEventListener('click', () => {
+                    bgMusic.volume = 0.3;
+                    bgMusic.play();
+                }, { once: true });
+            });
+            
+            // Initialize ambient animations
+            createBalloons();
+            createRosePetals();
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // ENVELOPE OPENING FUNCTIONALITY
+        // ═══════════════════════════════════════════════════════════
+        openEnvelopeBtn.addEventListener('click', () => {
+            // Open envelope with 3D transform
+            envelope.classList.add('open');
+            envelopeWrapper.classList.add('opened');
+            
+            // Hide the button
+            openEnvelopeBtn.classList.add('hidden');
+            
+            // After envelope animation, show the note
+            setTimeout(() => {
+                birthdayNote.classList.add('visible');
+            }, 800);
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // GIFT BUTTON - SKETCH REVEAL
+        // ═══════════════════════════════════════════════════════════
+        giftBtn.addEventListener('click', () => {
+            // Hide gift button
+            giftBtn.classList.add('hidden');
+            
+            // Reveal sketch container
+            sketchContainer.classList.add('visible');
+            
+            // After sketch appears, show thank you message
+            setTimeout(() => {
+                thankYouMessage.classList.add('visible');
+            }, 1500);
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // AMBIENT ANIMATIONS - BALLOONS
+        // ═══════════════════════════════════════════════════════════
+        function createBalloons() {
+            const colors = ['rgba(135, 206, 250, 0.6)', 'rgba(192, 192, 192, 0.6)', 'rgba(173, 216, 230, 0.6)'];
+            const count = 15;
+            
+            for (let i = 0; i < count; i++) {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                balloon.style.left = `${Math.random() * 100}%`;
+                balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animationDelay = `${Math.random() * 5}s`;
+                balloon.style.animationDuration = `${12 + Math.random() * 8}s`;
+                balloonsContainer.appendChild(balloon);
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // AMBIENT ANIMATIONS - ROSE PETALS
+        // ═══════════════════════════════════════════════════════════
+        function createRosePetals() {
+            const count = 30;
+            
+            for (let i = 0; i < count; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('rose-petal');
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.animationDelay = `${Math.random() * 5}s`;
+                petal.style.animationDuration = `${8 + Math.random() * 6}s`;
+                
+                // Add random rotation
+                const randomRotation = Math.random() * 360;
+                petal.style.transform = `rotate(${randomRotation}deg)`;
+                
+                // Vary blur for depth
+                const blurAmount = 0.5 + Math.random() * 1.5;
+                petal.style.filter = `blur(${blurAmount}px)`;
+                
+                rosePetalsContainer.appendChild(petal);
+            }
+            
+            // Continuously regenerate petals
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.classList.add('rose-petal');
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.animationDuration = `${8 + Math.random() * 6}s`;
+                
+                const randomRotation = Math.random() * 360;
+                petal.style.transform = `rotate(${randomRotation}deg)`;
+                
+                const blurAmount = 0.5 + Math.random() * 1.5;
+                petal.style.filter = `blur(${blurAmount}px)`;
+                
+                rosePetalsContainer.appendChild(petal);
+                
+                // Remove petal after animation completes
+                setTimeout(() => {
+                    petal.remove();
+                }, 14000);
+            }, 500);
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // SMOOTH SCROLLING FOR NOTE CONTENT
+        // ═══════════════════════════════════════════════════════════
+        birthdayNote.addEventListener('wheel', (e) => {
+            e.stopPropagation();
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // RESPONSIVE HANDLING
+        // ═══════════════════════════════════════════════════════════
+        window.addEventListener('resize', () => {
+            // Adjust animations based on screen size if needed
+            if (window.innerWidth < 768) {
+                // Mobile optimizations
+                console.log('Mobile view detected');
+            }
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // CONSOLE EASTER EGG
+        // ═══════════════════════════════════════════════════════════
+        console.log('%c💖 Happy Birthday, Soha! 💖', 'font-size: 20px; color: #ff6b9d; font-weight: bold;');
+        console.log('%cYou are truly special and amazing! 🌹', 'font-size: 14px; color: #c471ed;');
+    </script>
+
+</body>
+</html>
